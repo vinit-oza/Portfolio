@@ -7,6 +7,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if('scrollRestoration' in history)history.scrollRestoration='manual';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('lock');</script>
 <title>Vinitkumar Prajapati | Associate Product Manager, AI products</title>
 <meta name="description" content="Associate Product Manager in Ahmedabad, India. AI products, PRDs, Agile delivery and LLM apps. Also open to project manager, project coordinator and business analyst roles. Projects, experience, case studies and resume.">
 <meta property="og:title" content="Vinitkumar Prajapati | Associate Product Manager, AI products">
@@ -74,6 +75,7 @@ a:hover .arr{transform:translate(3px,-3px)}
 .bk:hover::after,.bk:focus-visible::after{transform:translateX(7px)}
 
 /* ---------- loader ---------- */
+html.lock{scrollbar-gutter:stable}html.lock,html.lock body{overflow:hidden!important;overscroll-behavior:none}
 #loader{display:none}
 .js #loader{display:grid;position:fixed;inset:0;z-index:100;background:var(--light);place-items:center;overflow:hidden}
 .stage{perspective:1100px;width:1px;height:1px;position:relative}
@@ -917,6 +919,15 @@ function fitAll(){
   const f=document.getElementById('fName');fit(f,f.clientWidth,f.querySelector('.split'));
 }
 
+/* ---------- no scrolling while the intro plays ---------- */
+const scrollKeys=new Set([' ','Spacebar','PageUp','PageDown','Home','End','ArrowUp','ArrowDown']);
+const blockScroll=e=>{if(e.type==='keydown'&&!scrollKeys.has(e.key))return;e.preventDefault()};
+const keepTop=()=>{if(scrollY)scrollTo(0,0)};
+let locked=document.documentElement.classList.contains('lock');
+if(locked){scrollTo(0,0);addEventListener('wheel',blockScroll,{passive:false});addEventListener('touchmove',blockScroll,{passive:false});addEventListener('keydown',blockScroll);addEventListener('scroll',keepTop)}
+function unlock(){if(!locked)return;locked=false;scrollTo(0,0);removeEventListener('wheel',blockScroll,{passive:false});removeEventListener('touchmove',blockScroll,{passive:false});removeEventListener('keydown',blockScroll);removeEventListener('scroll',keepTop);document.documentElement.classList.remove('lock')}
+setTimeout(unlock,12000);
+
 /* ---------- loader ring ---------- */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const loader=document.getElementById('loader');
@@ -940,7 +951,7 @@ fontsReady.then(fitAll);addEventListener('resize',()=>{fitAll();window.ScrollTri
 
 /* ---------- motion (needs GSAP) ---------- */
 function noMotion(){
-  loader.remove();
+  loader.remove();unlock();
   stWords.forEach(w=>w.classList.add('on'));bmWords.forEach(w=>w.classList.add('on'));
   document.querySelectorAll('.screen').forEach((s,i)=>{s.style.position='relative';s.style.left='auto';s.style.top='auto';s.style.margin='20px auto';s.style.opacity=1;s.style.transform='none'});
   const cor=document.getElementById('corridor');cor.style.height='auto';cor.style.padding='40px 0 160px';cor.querySelector('.room').style.display='none';cor.querySelector('.screens').style.position='relative';
@@ -966,13 +977,14 @@ function motion(){
     .to('.stage',{scale:.25,autoAlpha:0,duration:.8,ease:'power3.in'},'-=.15')
     .to('.count',{autoAlpha:0,duration:.3},'<')
     .to(loader,{clipPath:'inset(0 0 100% 0)',duration:1,ease:'power4.inOut'},'-=.2')
-    .add(()=>{loader.remove();lenis&&lenis.start()})
+    .add(()=>loader.remove())
     .to(heroChars.map(n=>[...n]).flat(),{yPercent:0,duration:1.1,ease:'power4.out',stagger:.035},'-=.55')
     .to('.hdr',{autoAlpha:1,duration:.8},'<.2')
     .add(scramble,'<.2')
     .to('#hBased span',{autoAlpha:1,duration:.5,stagger:.12},'<.3')
     .to('#hPanel',{clipPath:'inset(0 0 0% 0)',duration:1.1,ease:'power3.inOut'},'<')
     .to('#hPortrait',{clipPath:'inset(0% 0 0 0)',duration:1.2,ease:'power3.inOut'},'<.15')
+    .add(()=>{unlock();if(lenis){lenis.scrollTo(0,{immediate:true,force:true});lenis.start()}ST.refresh()})
     .to('#hList li',{autoAlpha:1,y:0,startAt:{y:20},stagger:.08,duration:.6},'<.5')
     .to(['#hDesc p','.h-foot > *'],{autoAlpha:1,y:0,startAt:{y:24},stagger:.1,duration:.7},'<.1');
 
