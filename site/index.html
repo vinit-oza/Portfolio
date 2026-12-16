@@ -8,10 +8,24 @@
 <meta property="og:title" content="Vinitkumar Prajapati | Associate Product Manager, AI products">
 <meta property="og:description" content="AI products from a fuzzy problem to a shipped release. Projects, experience, case studies and resume.">
 <meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@500;600;700;800&family=Spline+Sans+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/sofia-sans-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/spline-sans-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="photo.webp" as="image" type="image/webp" fetchpriority="high">
 <style>
+@font-face{font-family: 'Sofia Sans Condensed'; font-style: normal; font-display: swap; font-weight: 500; src:url(assets/fonts/sofia-sans-condensed-latin-ext-500-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family: 'Sofia Sans Condensed'; font-style: normal; font-display: swap; font-weight: 500; src:url(assets/fonts/sofia-sans-condensed-latin-500-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family: 'Sofia Sans Condensed'; font-style: normal; font-display: swap; font-weight: 600; src:url(assets/fonts/sofia-sans-condensed-latin-ext-600-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family: 'Sofia Sans Condensed'; font-style: normal; font-display: swap; font-weight: 600; src:url(assets/fonts/sofia-sans-condensed-latin-600-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family: 'Sofia Sans Condensed'; font-style: normal; font-display: swap; font-weight: 700; src:url(assets/fonts/sofia-sans-condensed-latin-ext-700-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family: 'Sofia Sans Condensed'; font-style: normal; font-display: swap; font-weight: 700; src:url(assets/fonts/sofia-sans-condensed-latin-700-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family: 'Sofia Sans Condensed'; font-style: normal; font-display: swap; font-weight: 800; src:url(assets/fonts/sofia-sans-condensed-latin-ext-800-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family: 'Sofia Sans Condensed'; font-style: normal; font-display: swap; font-weight: 800; src:url(assets/fonts/sofia-sans-condensed-latin-800-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family: 'Spline Sans Mono'; font-style: normal; font-display: swap; font-weight: 300; src:url(assets/fonts/spline-sans-mono-latin-ext-300-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family: 'Spline Sans Mono'; font-style: normal; font-display: swap; font-weight: 300; src:url(assets/fonts/spline-sans-mono-latin-300-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family: 'Spline Sans Mono'; font-style: normal; font-display: swap; font-weight: 400; src:url(assets/fonts/spline-sans-mono-latin-ext-400-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family: 'Spline Sans Mono'; font-style: normal; font-display: swap; font-weight: 400; src:url(assets/fonts/spline-sans-mono-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family: 'Spline Sans Mono'; font-style: normal; font-display: swap; font-weight: 500; src:url(assets/fonts/spline-sans-mono-latin-ext-500-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family: 'Spline Sans Mono'; font-style: normal; font-display: swap; font-weight: 500; src:url(assets/fonts/spline-sans-mono-latin-500-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
 :root{
   --light:#f6f6f5;--panel:#ebebea;--dark:#111;--ink:#111;--paper:#efefef;--grey:#9b9b9b;--dim:#5c5c5c;
   --pad:clamp(16px,3.6vw,56px);
@@ -432,7 +446,7 @@ a:hover .arr{transform:translate(3px,-3px)}
       <div class="face"></div>
       <div class="mono-gram">VP</div>
       <figcaption class="cap"><span>Associate PM</span><span>AI products</span></figcaption>
-      <img class="photo" src="photo.jpg" alt="Portrait of Vinitkumar Prajapati" hidden>
+      <picture><source srcset="photo.webp" type="image/webp"><img class="photo" src="photo.jpg" width="760" height="864" alt="Portrait of Vinitkumar Prajapati" fetchpriority="high" decoding="async" hidden></picture>
     </figure>
   </div>
 
@@ -473,7 +487,7 @@ a:hover .arr{transform:translate(3px,-3px)}
       <div class="screens" aria-hidden="true">
         <div class="screen shot">
           <div class="m-bar"><b>DeskDeck</b><span>Android + Windows</span><span class="pill">v1.9</span></div>
-          <div class="m-shot"><img src="assets/work-deskdeck-windows.jpg" alt="DeskDeck Companion on Windows: home page with media, PC controls and connections" loading="lazy"><img class="inset" src="assets/work-deskdeck-phone.jpg" alt="DeskDeck on the phone: flip clock and media controller" loading="lazy"></div>
+          <div class="m-shot"><picture><source srcset="assets/work-deskdeck-windows.webp" type="image/webp"><img width="1180" height="760" decoding="async" src="assets/work-deskdeck-windows.jpg" alt="DeskDeck Companion on Windows: home page with media, PC controls and connections" loading="lazy"></picture><picture><source srcset="assets/work-deskdeck-phone.webp" type="image/webp"><img width="1000" height="461" decoding="async" class="inset" src="assets/work-deskdeck-phone.jpg" alt="DeskDeck on the phone: flip clock and media controller" loading="lazy"></picture></div>
         </div>
         <div class="screen acr">
           <div class="m-bar"><b>AI Creatives</b><span>Results · Windows</span><span class="pill">AI estimate</span></div>
@@ -544,7 +558,7 @@ a:hover .arr{transform:translate(3px,-3px)}
     <div class="ab-lab">About me</div>
     <div class="ab-hello">
       <div class="ab-card">
-        <figure class="portrait" style="margin-inline:0"><div class="face"></div><div class="mono-gram">VP</div><figcaption class="cap"><span>Ahmedabad</span><span>India</span></figcaption><img class="photo" src="photo.jpg" alt="Portrait of Vinitkumar Prajapati" hidden></figure>
+        <figure class="portrait" style="margin-inline:0"><div class="face"></div><div class="mono-gram">VP</div><figcaption class="cap"><span>Ahmedabad</span><span>India</span></figcaption><picture><source srcset="photo.webp" type="image/webp"><img class="photo" src="photo.jpg" width="760" height="864" alt="Portrait of Vinitkumar Prajapati" loading="lazy" decoding="async" hidden></picture></figure>
         <p class="reveal">Hello!<br>I'm Vinitkumar Prajapati</p>
       </div>
     </div>
@@ -637,6 +651,11 @@ a:hover .arr{transform:translate(3px,-3px)}
 <script>
 document.documentElement.classList.add('js');
 {
+const WEBP=(()=>{try{return document.createElement('canvas').toDataURL('image/webp').indexOf('data:image/webp')===0}catch(e){return false}})();
+const pic=p=>WEBP?p.replace(/\.jpg$/,'.webp'):p;
+/* run fn once the user gets near el (or right away if there is no observer) */
+function near(el,fn,margin){if(!el||!('IntersectionObserver' in window)){fn();return}const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();fn()}},{rootMargin:margin||'900px 0px'});io.observe(el)}
+const afterLoad=fn=>{const go=()=>setTimeout(()=>(window.requestIdleCallback||setTimeout)(fn),2500);if(document.readyState==='complete')go();else addEventListener('load',go)};
 /* ---------- data ---------- */
 const cases=[
  ['Klarna','Klarna and the limits of the AI call centre',['AI customer support','Stakes-based routing','4-week A/B pilot'],"Klarna's AI assistant (2024 to 2026) and its return to human agents; proposes stakes-based routing and a 4-week A/B pilot.",'https://github.com/vinit-oza/Klarna-AI-Case-Study'],
@@ -652,7 +671,7 @@ const deckFile=k=>'assets/decks/Vinitkumar_Prajapati_'+({klarna:'Klarna',duoling
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('csRow').innerHTML=cases.map((c,i)=>{const d=decks[c[0]];
   const link=d?`<a class="bk" href="${deckFile(d)}" target="_blank" rel="noopener">Open the deck ↗</a>`:`<a class="bk" href="${c[4]}" target="_blank" rel="noopener">Read on GitHub ↗</a>`;
-  const cover=d?`<img class="cover" src="assets/deck-${d}-01.jpg" alt="${esc(c[1])}: first slide of the deck" loading="lazy">`:'';
+  const cover=d?`<img class="cover" src="${pic(`assets/deck-${d}-01.jpg`)}" decoding="async" alt="${esc(c[1])}: first slide of the deck" loading="lazy">`:'';
   return `<article class="cs" tabindex="0" data-i="${i}"${d?` data-deck="${d}"`:''}><span class="no">CS-0${i+1}</span><h3>${esc(c[0])}</h3><div class="more"><p class="t">${esc(c[1])}</p><ul>${c[2].map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${cover}<p>${esc(c[3])}</p>${link}</div></article>`}).join('');
 /* clicking anywhere on a case study with a deck opens that deck */
 document.querySelectorAll('.cs[data-deck]').forEach(el=>{const url=deckFile(el.dataset.deck);
@@ -730,10 +749,12 @@ function makePop(pop,rows,onShow){
   const pop=document.getElementById('certPop');if(!pop)return;
   const logos=document.getElementById('cpLogos'),stack=document.getElementById('cpStack'),nm=pop.querySelector('.cp-name'),tt=pop.querySelector('.cp-title');
   const lgEls={};['google','microsoft','ibm'].forEach(k=>{const i=new Image();i.className='cp-logo';i.alt='';i.decoding='sync';i.src='assets/logo-'+k+'.png';logos.appendChild(i);lgEls[k]=i;cleanLogo(i)});
-  const imEls=certs.map(c=>{const i=new Image();i.className='cp-img';i.alt=c[2]+' certificate, issued by '+c[1];i.decoding='sync';i.src='assets/'+c[6];stack.appendChild(i);return i});
+  const imEls=certs.map(c=>{const i=new Image();i.className='cp-img';i.alt=c[2]+' certificate, issued by '+c[1];i.decoding='async';stack.appendChild(i);return i});
+  let certsLoaded=false;const loadCerts=()=>{if(certsLoaded)return;certsLoaded=true;imEls.forEach((el,j)=>el.src=pic('assets/'+certs[j][6]))};
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){near(document.getElementById('certList'),loadCerts);afterLoad(loadCerts)}
   let curI=-1;
   makePop(pop,document.querySelectorAll('.cert'),a=>{
-    if(!a)return;const i=+a.dataset.i,c=certs[i];if(i===curI)return;curI=i;
+    if(!a)return;loadCerts();const i=+a.dataset.i,c=certs[i];if(i===curI)return;curI=i;
     imEls.forEach((el,j)=>el.classList.toggle('cur',j===i));
     Object.keys(lgEls).forEach(k=>lgEls[k].classList.toggle('cur',k===c[0]));
     nm.textContent=c[1];tt.textContent=c[2];
@@ -744,21 +765,22 @@ function makePop(pop,rows,onShow){
   const pop=document.getElementById('csPop');if(!pop)return;
   const slides=document.getElementById('cspSlides'),bar=[...document.querySelectorAll('#cspBar i')],nm=document.getElementById('cspName');
   const imgs={};
-  function build(){Object.values(decks).forEach(d=>{imgs[d]=[1,2,3,4].map(n=>{const i=new Image();i.alt='';i.decoding='async';i.src=`assets/deck-${d}-0${n}.jpg`;slides.appendChild(i);return i})})}
-  if(document.readyState==='complete')build();else addEventListener('load',build);
+  function build(){Object.values(decks).forEach(d=>{imgs[d]=[1,2,3,4].map(n=>{const i=new Image();i.alt='';i.decoding='async';i.width=560;i.height=315;i.src=pic(`assets/deck-${d}-0${n}.jpg`);slides.appendChild(i);return i})})}
+  let built=false;const build1=()=>{if(built)return;built=true;build()};
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){near(document.querySelector('.cs[data-deck]'),build1);afterLoad(build1)}
   let cur=null,k=0,timer=0;
   function showSlide(n){if(!cur||!imgs[cur])return;imgs[cur].forEach((im,j)=>im.classList.toggle('cur',j===n));bar.forEach((b,j)=>b.classList.toggle('on',j<=n))}
   makePop(pop,document.querySelectorAll('.cs[data-deck]'),el=>{
     clearInterval(timer);
     Object.values(imgs).flat().forEach(im=>im.classList.remove('cur'));
     if(!el){cur=null;return}
-    if(!Object.keys(imgs).length)build();
+    build1();
     cur=el.dataset.deck;k=0;nm.textContent=cases[+el.dataset.i][0];showSlide(0);
     timer=setInterval(()=>{k=(k+1)%4;showSlide(k)},1100);
   });
 })();
 /* touch screens: show each certificate under its row instead */
-if(!matchMedia('(hover:hover) and (pointer:fine)').matches){document.querySelectorAll('.cert').forEach(a=>{const c=certs[+a.dataset.i];const f=document.createElement('span');f.className='cert-mob';f.innerHTML=`<img src="assets/logo-${c[0]}.png" alt="${c[1]} logo" class="ml"><img src="assets/${c[6]}" alt="${esc(c[2])} certificate" loading="lazy" class="mc">`;a.appendChild(f);cleanLogo(f.querySelector('.ml'))})}
+if(!matchMedia('(hover:hover) and (pointer:fine)').matches){document.querySelectorAll('.cert').forEach(a=>{const c=certs[+a.dataset.i];const f=document.createElement('span');f.className='cert-mob';f.innerHTML=`<img src="assets/logo-${c[0]}.png" alt="${c[1]} logo" class="ml"><img src="${pic('assets/'+c[6])}" alt="${esc(c[2])} certificate" loading="lazy" decoding="async" class="mc">`;a.appendChild(f);cleanLogo(f.querySelector('.ml'))})}
 
 /* ---------- Selected work: live corridor background ----------
    A 3D hallway drawn on a canvas. Scrolling flies you down it, the view leans toward the cursor,
@@ -936,7 +958,7 @@ function motion(){
   G.set(['.hdr','#hBased span','#hDesc p','.h-foot > *','#hList li'],{autoAlpha:0});
   G.set('#hPortrait',{clipPath:'inset(100% 0 0 0)'});G.set('#hPanel',{clipPath:'inset(0 0 100% 0)'});
   const tl=G.timeline({delay:.2});
-  tl.to(cnt,{v:100,duration:2.6,ease:'power2.inOut',onUpdate:()=>pct.textContent=Math.round(cnt.v)})
+  tl.to(cnt,{v:100,duration:1.8,ease:'power2.inOut',onUpdate:()=>pct.textContent=Math.round(cnt.v)})
     .to('.stage',{scale:.25,autoAlpha:0,duration:.8,ease:'power3.in'},'-=.15')
     .to('.count',{autoAlpha:0,duration:.3},'<')
     .to(loader,{clipPath:'inset(0 0 100% 0)',duration:1,ease:'power4.inOut'},'-=.2')
@@ -997,18 +1019,21 @@ function motion(){
   G.fromTo([...footChars],{yPercent:()=>rnd(40,110)},{yPercent:0,ease:'power2.out',stagger:{each:.03,from:'random'},scrollTrigger:{trigger:'#fName',start:'top bottom',end:'bottom bottom',scrub:.8}});
 
   fontsReady.then(()=>{fitAll();ST.refresh()});
+  addEventListener('load',()=>ST.refresh());
+  /* fetch the gallery screenshots in the background so they are ready before you scroll there */
+  afterLoad(()=>document.querySelectorAll('img[loading="lazy"]').forEach(i=>i.loading='eager'));
 }
 if(reduce){noMotion()}
 else{
   let started=false;
   const go=()=>{if(started)return;started=true;if(window.gsap&&window.ScrollTrigger){try{motion()}catch(e){console.error(e);noMotion()}}else noMotion()};
-  window.addEventListener('load',go);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
   setTimeout(go,6000);
 }
 }
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
 </body>
 </html>
