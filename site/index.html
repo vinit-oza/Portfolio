@@ -909,7 +909,7 @@ document.querySelectorAll('.f-nav a,.f-soc a,.f-bk a').forEach(roll);
 
 /* ---------- hero roles: the title cycles through the roles I'm open to ---------- */
 const ROLES=[['Product','Manager'],['Project','Manager'],['Business','Analyst'],['Project','Coordinator']];
-const ROLE_HOLD=2.8; /* seconds each role stays on screen */
+const ROLE_HOLD=1.5; /* seconds each role stays on screen */
 let rolesOn=false,roleIdx=0,rolePads=ROLES.map(()=>0);
 /* measure every role off screen at the current width, then pad the title so it always
    takes the height of the tallest role and nothing under it moves when the role changes */
@@ -985,12 +985,12 @@ function motion(){
   /* --- hero roles: letters slide up and out, the next role rises in from below --- */
   function nextRole(){
     const t=document.getElementById('hTitle');
-    G.to(t.querySelectorAll('.ch'),{yPercent:-110,duration:.5,ease:'power3.in',stagger:.02,onComplete(){
+    G.to(t.querySelectorAll('.ch'),{yPercent:-110,duration:.35,ease:'power3.in',stagger:.012,onComplete(){
       roleIdx=(roleIdx+1)%ROLES.length;
       const ch=setRole(roleIdx);
       G.set(ch,{yPercent:110});
-      G.to(t,{'--rp':rolePads[roleIdx]+'px',duration:.5,ease:'power2.inOut'});
-      G.to(ch,{yPercent:0,duration:.9,ease:'power4.out',stagger:.03,onComplete:()=>G.delayedCall(ROLE_HOLD,nextRole)});
+      G.to(t,{'--rp':rolePads[roleIdx]+'px',duration:.4,ease:'power2.inOut'});
+      G.to(ch,{yPercent:0,duration:.6,ease:'power4.out',stagger:.02,onComplete:()=>G.delayedCall(ROLE_HOLD,nextRole)});
     }});
   }
 
