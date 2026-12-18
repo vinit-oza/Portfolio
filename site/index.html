@@ -110,10 +110,10 @@ html.lock{scrollbar-gutter:stable}html.lock,html.lock body{overflow:hidden!impor
 
 /* ---------- hero ---------- */
 .hero{position:relative;padding:clamp(110px,12vw,190px) var(--pad) clamp(60px,6vw,90px)}
-.h-title{position:relative;font:800 13.4vw/.82 var(--cond);letter-spacing:-.045em;text-transform:uppercase;white-space:nowrap;color:var(--ink);z-index:2}
+.h-title{position:relative;padding-top:var(--rp,0px);font:800 13.4vw/.82 var(--cond);letter-spacing:-.045em;text-transform:uppercase;white-space:nowrap;color:var(--ink);z-index:2}
 .h-title .hw{display:inline-block}
 .h-title .hw+.hw{margin-left:.17em}
-.h-num{position:absolute;left:.5%;top:-1.35em;font:700 clamp(14px,1.25vw,19px)/1 var(--cond);letter-spacing:-.02em}
+.h-num{position:absolute;left:.5%;top:calc(var(--rp,0px) - 1.35em);font:700 clamp(14px,1.25vw,19px)/1 var(--cond);letter-spacing:-.02em}
 .h-based{position:relative;z-index:3;display:flex;justify-content:space-between;margin:clamp(12px,1.4vw,22px) 0 0 auto;width:min(42%,640px);font:600 clamp(12px,1.05vw,16px)/1 var(--cond);letter-spacing:.55em;text-transform:uppercase}
 .h-mid{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,1.4vw,22px);margin-top:clamp(36px,4vw,64px);z-index:1}
 .h-panel{grid-column:3/12;grid-row:1;background:var(--panel);margin:clamp(40px,6vw,100px) 0 clamp(20px,2.4vw,36px)}
@@ -451,7 +451,7 @@ a:hover>.roll .r,a:focus-visible>.roll .r{transform:translateY(-100%)}
 <main id="main">
 <!-- ========== HERO ========== -->
 <section class="hero" id="top">
-  <h1 class="h-title" id="hTitle" aria-label="Product manager, AI products. Vinitkumar Prajapati">
+  <h1 class="h-title" id="hTitle" aria-label="Product manager, project manager, business analyst and project coordinator. AI products. Vinitkumar Prajapati">
     <span class="h-num" id="hNum" aria-hidden="true">0→1</span>
     <span class="hw split" aria-hidden="true">Product</span><span class="hw split" aria-hidden="true">Manager</span>
   </h1>
@@ -845,10 +845,13 @@ function splitWords(el){
 }
 function mw(el){const p=el.style.width;el.style.width='max-content';const w=el.getBoundingClientRect().width;el.style.width=p;return w}
 function fit(el,box,m){el.style.fontSize='100px';const w=mw(m||el);if(!w||!box)return;el.style.fontSize=(100*box/w*0.99)+'px'}
-function fitAll(){
-  const t=document.getElementById('hTitle'),W=t.parentElement.clientWidth-parseFloat(getComputedStyle(t.parentElement).paddingLeft)*2;
+function fitTitle(t,W){
   if(innerWidth<=700){t.style.fontSize='';t.querySelectorAll('.hw').forEach(h=>fit(h,W))}
   else{t.querySelectorAll('.hw').forEach(h=>h.style.fontSize='');fit(t,W)}
+}
+function fitAll(){
+  const t=document.getElementById('hTitle'),W=t.parentElement.clientWidth-parseFloat(getComputedStyle(t.parentElement).paddingLeft)*2;
+  fitTitle(t,W);if(rolesOn)reserveRoles(W);
   const f=document.getElementById('fName');fit(f,f.clientWidth,f.querySelector('.split'));
 }
 
@@ -904,6 +907,32 @@ function roll(a){const tn=[...a.childNodes].find(n=>n.nodeType===3&&n.textConten
   a.replaceChild(w,tn);if(lead)w.before(document.createTextNode(lead));if(trail)w.after(document.createTextNode(trail));}
 document.querySelectorAll('.f-nav a,.f-soc a,.f-bk a').forEach(roll);
 
+/* ---------- hero roles: the title cycles through the roles I'm open to ---------- */
+const ROLES=[['Product','Manager'],['Project','Manager'],['Business','Analyst'],['Project','Coordinator']];
+const ROLE_HOLD=2.8; /* seconds each role stays on screen */
+let rolesOn=false,roleIdx=0,rolePads=ROLES.map(()=>0);
+/* measure every role off screen at the current width, then pad the title so it always
+   takes the height of the tallest role and nothing under it moves when the role changes */
+function reserveRoles(W){
+  const t=document.getElementById('hTitle'),src=t.querySelector('.hw');
+  const m=document.createElement('div');m.className='h-title';m.setAttribute('aria-hidden','true');
+  m.style.cssText='position:absolute;left:0;top:0;padding-top:0;visibility:hidden;pointer-events:none';
+  m.innerHTML='<span class="hw"></span><span class="hw"></span>';
+  const mw2=m.querySelectorAll('.hw');mw2.forEach(h=>h.style.cssText=src.style.cssText);
+  t.parentElement.appendChild(m);
+  const hs=ROLES.map(r=>{mw2[0].textContent=r[0];mw2[1].textContent=r[1];splitChars(mw2[0]);splitChars(mw2[1]);fitTitle(m,W);return m.offsetHeight});
+  m.remove();
+  const mx=Math.max(...hs);rolePads=hs.map(h=>mx-h);
+  t.style.setProperty('--rp',rolePads[roleIdx]+'px');
+}
+function setRole(i){
+  const t=document.getElementById('hTitle'),w=t.querySelectorAll('.hw');
+  w[0].textContent=ROLES[i][0];w[1].textContent=ROLES[i][1];
+  const ch=[...splitChars(w[0]),...splitChars(w[1])];
+  fitTitle(t,t.parentElement.clientWidth-parseFloat(getComputedStyle(t.parentElement).paddingLeft)*2);
+  return ch;
+}
+
 /* split targets (kept accessible through aria-labels on parents) */
 const heroChars=[...document.querySelectorAll('#hTitle .hw')].map(splitChars);
 const jumbles=[...document.querySelectorAll('.jumble')].map(el=>{if(!el.getAttribute('aria-label')&&el.tagName!=='SPAN')el.setAttribute('aria-label',el.textContent.trim());return splitChars(el)});
@@ -933,6 +962,7 @@ function motion(){
   const pct=document.getElementById('pct');const cnt={v:0};
   G.set(heroChars.flat?heroChars.map(n=>[...n]).flat():[], {yPercent:110});
   G.set('#hTitle .hw',{overflow:'hidden',verticalAlign:'top',paddingTop:'.05em',marginTop:'-.05em'});
+  rolesOn=true;fitAll();
   G.set(['.hdr','#hBased span','#hDesc p','.h-foot > *','#hList li'],{autoAlpha:0});
   G.set('#hPortrait',{clipPath:'inset(100% 0 0 0)'});G.set('#hPanel',{clipPath:'inset(0 0 100% 0)'});
   const tl=G.timeline({delay:.2});
@@ -949,7 +979,20 @@ function motion(){
     .to('#hPortrait',{clipPath:'inset(0% 0 0 0)',duration:1.2,ease:'power3.inOut'},'<.15')
     .add(()=>{unlock();if(lenis){lenis.scrollTo(0,{immediate:true,force:true});lenis.start()}ST.refresh()})
     .to('#hList li',{autoAlpha:1,y:0,startAt:{y:20},stagger:.08,duration:.6},'<.5')
-    .to(['#hDesc p','.h-foot > *'],{autoAlpha:1,y:0,startAt:{y:24},stagger:.1,duration:.7},'<.1');
+    .to(['#hDesc p','.h-foot > *'],{autoAlpha:1,y:0,startAt:{y:24},stagger:.1,duration:.7},'<.1')
+    .add(()=>G.delayedCall(ROLE_HOLD-1,nextRole));
+
+  /* --- hero roles: letters slide up and out, the next role rises in from below --- */
+  function nextRole(){
+    const t=document.getElementById('hTitle');
+    G.to(t.querySelectorAll('.ch'),{yPercent:-110,duration:.5,ease:'power3.in',stagger:.02,onComplete(){
+      roleIdx=(roleIdx+1)%ROLES.length;
+      const ch=setRole(roleIdx);
+      G.set(ch,{yPercent:110});
+      G.to(t,{'--rp':rolePads[roleIdx]+'px',duration:.5,ease:'power2.inOut'});
+      G.to(ch,{yPercent:0,duration:.9,ease:'power4.out',stagger:.03,onComplete:()=>G.delayedCall(ROLE_HOLD,nextRole)});
+    }});
+  }
 
   function scramble(){const el=document.getElementById('hNum'),fin='0→1';let n=0;const id=setInterval(()=>{n++;el.textContent=n>16?fin:[...fin].map(c=>c==='→'?c:String(Math.floor(Math.random()*10))).join('');if(n>16)clearInterval(id)},55)}
 
