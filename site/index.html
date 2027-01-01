@@ -198,7 +198,7 @@ html.lock{scrollbar-gutter:stable}html.lock,html.lock body{overflow:hidden!impor
 .st-text{font:700 clamp(46px,7.6vw,128px)/.9 var(--cond);letter-spacing:-.03em;text-transform:uppercase}
 .st-text .wd{color:var(--grey)}
 .st-text .on{color:var(--paper)}
-@media (max-width:700px){.st-body{padding-left:var(--pad)}.statement{min-height:80vh}}
+@media (max-width:700px),(max-width:900px) and (orientation:portrait){.st-body{padding:18px var(--pad) 0}.statement{min-height:0}.st-text{font-size:13.2vw;line-height:.92}.statement .sec-top{padding-top:64px}.statement+#work .work-head{padding-top:84px}}
 
 .jumble{font:800 clamp(56px,9vw,150px)/.85 var(--cond);letter-spacing:-.04em;text-transform:uppercase;text-align:center;white-space:nowrap}
 .work-head{padding:clamp(80px,10vw,150px) var(--pad) clamp(50px,6vw,90px)}
@@ -1081,12 +1081,17 @@ function motion(){
     .add(()=>{loader.remove();unlock();if(lenis){lenis.scrollTo(0,{immediate:true,force:true});lenis.start()}ST.refresh()},'>');
 
   /* --- statement: fill words, then letters fall --- */
+  if(matchMedia('(max-width:700px),(max-width:900px) and (orientation:portrait)').matches){
+    /* phones: the words light up while they scroll past, and nothing is held in place */
+    G.to('#stText .wd:not(.on)',{color:'#efefef',stagger:.12,duration:.4,ease:'none',scrollTrigger:{trigger:'#stText',start:'top 62%',end:'bottom 48%',scrub:.5}});
+  }else{
   const stChars=[];document.querySelectorAll('#stText .wd').forEach(w=>{stChars.push(...splitChars(w))});
   const stTl=G.timeline({scrollTrigger:{trigger:'#approach',start:'top top',end:'+=160%',pin:true,scrub:.6}});
   stTl.to('#stText .wd:not(.on)',{color:'#efefef',stagger:.12,duration:.4})
       .to({},{duration:.5})
       .to(stChars,{y:()=>rnd(innerHeight*.5,innerHeight*1.1),x:()=>rnd(-60,60),rotation:()=>rnd(-120,120),autoAlpha:0,ease:'power2.in',duration:1.4,stagger:{each:.012,from:'random'}})
       .to('#approach .sec-top,.st-lab',{autoAlpha:0,duration:.3},'<.6');
+  }
 
   /* --- Selected work: each sheet slides over the last one, its name rises, and the parts of the app come out of the device --- */
   const wk=document.getElementById('showcase'),wks=[...wk.querySelectorAll('.wk-s')];
